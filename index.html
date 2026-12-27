@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<!--
+  Prism landing page. One file, no dependencies.
+
+  WAITLIST: entries arrive at the Formspree form in the action of the form with id="form".
+
+  DEMO VIDEO, still to be added:
+     Put the clip next to this file as docs/demo.mp4 (16:9, H.264) and set data-video="demo.mp4"
+     on the element with id="demo".
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism: offline file transfer, paired by light</title>
+<meta name="description" content="Send 4K videos and whole folders between your devices with no cables, no internet and no account. Paired by light, encrypted end to end.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prism: offline file transfer, paired by light">
+<meta property="og:description" content="Send 4K videos and whole folders with no cables, no internet and no account.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23131316'/%3E%3Ccircle cx='7' cy='7' r='2.3' fill='%233b82f6'/%3E%3Ccircle cx='13' cy='7' r='2.3' fill='%23348be3'/%3E%3Ccircle cx='19' cy='7' r='2.3' fill='%232d94cf'/%3E%3Ccircle cx='25' cy='7' r='2.3' fill='%23269ebc'/%3E%3Ccircle cx='7' cy='13' r='2.3' fill='%23348be3'/%3E%3Ccircle cx='13' cy='13' r='2.3' fill='%232d94cf'/%3E%3Ccircle cx='19' cy='13' r='2.3' fill='%23269ebc'/%3E%3Ccircle cx='25' cy='13' r='2.3' fill='%231ea7a8'/%3E%3Ccircle cx='7' cy='19' r='2.3' fill='%232d94cf'/%3E%3Ccircle cx='13' cy='19' r='2.3' fill='%23269ebc'/%3E%3Ccircle cx='19' cy='19' r='2.3' fill='%231ea7a8'/%3E%3Ccircle cx='25' cy='19' r='2.3' fill='%2317b095'/%3E%3Ccircle cx='7' cy='25' r='2.3' fill='%23269ebc'/%3E%3Ccircle cx='13' cy='25' r='2.3' fill='%231ea7a8'/%3E%3Ccircle cx='19' cy='25' r='2.3' fill='%2317b095'/%3E%3Ccircle cx='25' cy='25' r='2.3' fill='%2310b981'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #09090b;
+  --glass: rgba(24, 24, 27, .75);
+  --line: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .16);
+  --text: #fafafa;
+  --muted: #a1a1aa;
+  --faint: #8a8a94;
+  --blue: #3b82f6;
+  --blue-deep: #2563eb;
+  --blue-soft: #93bbfd;
+  --green: #10b981;
+  --green-soft: #6ee7b7;
+  --red: #f87171;
+  --edge: clamp(18px, 4vw, 40px);
+  --sans: "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --display: "Segoe UI Variable Display", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: "Cascadia Mono", "SF Mono", ui-monospace, "Roboto Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: dark; background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; color: var(--text); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+body::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; height: 900px; pointer-events: none;
+  background:
+    radial-gradient(46% 60% at 78% 32%, rgba(16, 185, 129, .13), transparent 72%),
+    radial-gradient(52% 64% at 40% 4%, rgba(59, 130, 246, .17), transparent 72%);
+}
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
+fieldset { min-width: 0; border: 0; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blue-soft); outline-offset: 3px; }
+::selection { background: rgba(59, 130, 246, .45); }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right)); }
+.glass {
+  border: 1px solid var(--line); border-radius: 24px; background: var(--glass);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+.brand { display: flex; align-items: center; gap: 11px; font: 600 18px/1.2 var(--display); letter-spacing: -.012em; text-decoration: none; }
+.brand svg { width: 38px; height: 38px; }
+.brand small { color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.langs { display: flex; gap: 2px; }
+.langs button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--faint); font-size: 13px; font-weight: 600; cursor: pointer; }
+.langs button:hover, .langs button[aria-pressed="true"] { color: var(--text); }
+.langs button[aria-pressed="true"] { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: clamp(32px, 5vw, 72px); padding-block: clamp(28px, 5vh, 60px) clamp(48px, 7vh, 76px); }
+h1 { font: 650 clamp(34px, 4.15vw, 54px)/1.07 var(--display); letter-spacing: -.034em; text-wrap: balance; }
+h1 .light { color: var(--green-soft); }
+.lead { max-width: 33em; margin-top: 22px; color: var(--muted); font-size: 18px; text-wrap: pretty; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px;
+  border: 0; border-radius: 16px; background: var(--blue-deep); color: #fff; font-weight: 600; text-decoration: none; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 10px 30px -12px rgba(59, 130, 246, .8); transition: background .2s, transform .2s var(--ease);
+}
+.btn:hover { background: #1d4ed8; }
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.fine { color: var(--faint); font-size: 13.5px; }
+
+/* Demo slot: until there is a video, the mosaic as the receiving camera frames it */
+.demo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line-2); border-radius: 24px; background: #000; box-shadow: -24px 0 90px -30px rgba(59, 130, 246, .5), 24px 0 90px -30px rgba(16, 185, 129, .5); }
+.demo video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.finder { position: absolute; top: 7%; left: 50%; height: min(75%, calc(100% - 58px)); aspect-ratio: 1; transform: translateX(-50%); }
+.finder canvas { display: block; width: 100%; height: 100%; }
+.finder svg { position: absolute; inset: -3%; width: 106%; height: 106%; fill: none; stroke: var(--green); stroke-width: 1; stroke-linecap: round; }
+.demo figcaption { position: absolute; inset: auto 0 0; padding: 0 20px 14px; color: var(--muted); font-size: 13.5px; text-align: center; }
+
+/* Benefits */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.cards article { padding: 26px 26px 28px; }
+.cards .art { display: flex; align-items: center; height: 104px; margin-bottom: 22px; }
+.cards h2 { font: 600 19px/1.3 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.cards p { margin-top: 9px; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+.pair { gap: 14px; }
+.pair svg { width: 104px; height: 104px; border-radius: 14px; }
+.pair .qr { background: #fff; }
+.files { width: 100%; }
+.files ul { display: grid; gap: 7px; width: 100%; list-style: none; font: 400 13px/1.4 var(--mono); }
+.files li { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
+.files li::after { content: ""; grid-column: 1 / -1; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--green) var(--p), rgba(255, 255, 255, .1) var(--p)); }
+.files span:last-child { color: var(--muted); }
+.files .ok span:last-child { color: var(--green-soft); }
+.direct svg { width: 100%; max-width: 270px; height: 104px; }
+
+/* Waitlist */
+.wait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(28px, 5vw, 72px); margin-block: 18px clamp(40px, 7vh, 72px); padding: clamp(26px, 4vw, 48px); scroll-margin-top: 20px; }
+.wait h2 { font: 650 clamp(27px, 3vw, 38px)/1.12 var(--display); letter-spacing: -.028em; text-wrap: balance; }
+.wait h2 + p { margin-top: 12px; color: var(--muted); text-wrap: pretty; }
+form { display: grid; gap: 20px; }
+label.field, legend { display: block; margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 600; }
+input[type="email"] { width: 100%; height: 50px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(0, 0, 0, .35); font-size: 16px; }
+input[type="email"]::placeholder { color: var(--faint); }
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chips span { display: grid; place-items: center; min-height: 46px; border: 1px solid var(--line-2); border-radius: 14px; color: var(--muted); font-size: 15px; transition: background .2s, border-color .2s, color .2s; }
+.chips label:hover span { color: var(--text); }
+.chips input:checked + span { border-color: var(--green); background: rgba(16, 185, 129, .14); color: var(--text); font-weight: 600; }
+.chips input:focus-visible + span { outline: 2px solid var(--blue-soft); outline-offset: 3px; }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.send .fine { flex: 1 1 200px; }
+.trap { position: absolute; left: -9999px; }
+#say { font-size: 15px; }
+#say:empty { display: none; }
+#say.bad { color: var(--red); }
+#say.ok { color: var(--green-soft); font: 600 21px/1.35 var(--display); }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 22px max(22px, env(safe-area-inset-bottom)); color: var(--faint); font-size: 14px; }
+footer a { padding-block: 4px; text-underline-offset: 3px; }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 900px) {
+  .hero, .wait { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 20px; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 460px) {
+  .brand small { display: none; }
+  .lead { font-size: 17px; }
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .go .btn, .send .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 38 38" aria-hidden="true"><rect x=".5" y=".5" width="37" height="37" rx="10.5" fill="#131317" stroke="#fff" stroke-opacity=".16"/><circle cx="9.25" cy="9.25" r="2" fill="#3b82f6"/><circle cx="15.75" cy="9.25" r="2" fill="#348be3"/><circle cx="22.25" cy="9.25" r="2" fill="#2d94cf"/><circle cx="28.75" cy="9.25" r="2" fill="#269ebc"/><circle cx="9.25" cy="15.75" r="2" fill="#348be3"/><circle cx="15.75" cy="15.75" r="2" fill="#2d94cf"/><circle cx="22.25" cy="15.75" r="2" fill="#269ebc"/><circle cx="28.75" cy="15.75" r="2" fill="#1ea7a8"/><circle cx="9.25" cy="22.25" r="2" fill="#2d94cf"/><circle cx="15.75" cy="22.25" r="2" fill="#269ebc"/><circle cx="22.25" cy="22.25" r="2" fill="#1ea7a8"/><circle cx="28.75" cy="22.25" r="2" fill="#17b095"/><circle cx="9.25" cy="28.75" r="2" fill="#269ebc"/><circle cx="15.75" cy="28.75" r="2" fill="#1ea7a8"/><circle cx="22.25" cy="28.75" r="2" fill="#17b095"/><circle cx="28.75" cy="28.75" r="2" fill="#10b981"/></svg>
+    <span>Prism <small>Bypass P2P</small></span>
+  </a>
+  <div class="langs" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="es" aria-pressed="false" lang="es" aria-label="Español">ES</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1><span data-t="h1">Transfer 4K videos &amp; folders offline at 100+&nbsp;MB/s&nbsp;—</span> <span class="light" data-t="light">paired by light</span></h1>
+      <p class="lead" data-t="lead">Point one device’s camera at the other’s screen and your files start moving. Zero cables, zero internet, and end-to-end encryption with ChaCha20-Poly1305.</p>
+      <div class="go">
+        <a class="btn" href="#waitlist" data-t="cta">Join the waitlist</a>
+        <span class="fine" data-t="speed">Actual speed depends on your Wi-Fi hardware.</span>
+      </div>
+    </div>
+    <!-- DEMO VIDEO: set data-video="demo.mp4" -->
+    <figure class="demo" id="demo" data-video="" style="margin: 0">
+      <div class="finder" aria-hidden="true">
+        <canvas id="mosaic" width="520" height="520"></canvas>
+        <svg viewBox="0 0 100 100"><path d="M1 14V7a6 6 0 0 1 6-6h7M86 1h7a6 6 0 0 1 6 6v7M99 86v7a6 6 0 0 1-6 6h-7M14 99H7a6 6 0 0 1-6-6v-7"/></svg>
+      </div>
+      <figcaption data-t="demo">15-second demo coming soon</figcaption>
+    </figure>
+  </section>
+
+  <section class="cards">
+    <article class="glass">
+      <div class="art pair" aria-hidden="true">
+        <svg viewBox="0 0 52 52" shape-rendering="crispEdges"><path d="M0 0h52v52H0z"/><path fill="#fff" fill-rule="evenodd" d="M3 3h7v7h-7zM4 4v5h5v-5zM5 5h3v3h-3z"/><path fill="#fff" fill-rule="evenodd" d="M42 3h7v7h-7zM43 4v5h5v-5zM44 5h3v3h-3z"/><path fill="#fff" fill-rule="evenodd" d="M3 42h7v7h-7zM4 43v5h5v-5zM5 44h3v3h-3z"/><path fill="#fff" fill-rule="evenodd" d="M42 42h7v7h-7zM43 43v5h5v-5zM44 44h3v3h-3z"/><path fill="#00f" d="M12 12h7v7h-7z"/><path fill="#f00" d="M19 12h7v7h-7z"/><path fill="#fff" d="M26 12h7v7h-7z"/><path fill="#0f0" d="M33 12h7v7h-7z"/><path fill="#0f0" d="M12 19h7v7h-7z"/><path fill="#00f" d="M19 19h7v7h-7z"/><path fill="#f00" d="M26 19h7v7h-7z"/><path fill="#fff" d="M33 19h7v7h-7z"/><path fill="#fff" d="M12 26h7v7h-7z"/><path fill="#0f0" d="M19 26h7v7h-7z"/><path fill="#00f" d="M26 26h7v7h-7z"/><path fill="#f00" d="M33 26h7v7h-7z"/><path fill="#f00" d="M12 33h7v7h-7z"/><path fill="#fff" d="M19 33h7v7h-7z"/><path fill="#0f0" d="M26 33h7v7h-7z"/><path fill="#00f" d="M33 33h7v7h-7z"/></svg>
+        <svg class="qr" viewBox="-3 -3 31 31" shape-rendering="crispEdges"><path d="M0 0h7v1H0zM8 0h1v1H8zM13 0h1v1H13zM16 0h1v1H16zM18 0h7v1H18zM0 1h1v1H0zM6 1h1v1H6zM8 1h1v1H8zM11 1h4v1H11zM18 1h1v1H18zM24 1h1v1H24zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM8 2h2v1H8zM12 2h1v1H12zM15 2h2v1H15zM18 2h1v1H18zM20 2h3v1H20zM24 2h1v1H24zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM8 3h3v1H8zM12 3h5v1H12zM18 3h1v1H18zM20 3h3v1H20zM24 3h1v1H24zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM9 4h2v1H9zM12 4h2v1H12zM15 4h1v1H15zM18 4h1v1H18zM20 4h3v1H20zM24 4h1v1H24zM0 5h1v1H0zM6 5h1v1H6zM8 5h3v1H8zM14 5h1v1H14zM18 5h1v1H18zM24 5h1v1H24zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h7v1H18zM10 7h2v1H10zM0 8h2v1H0zM4 8h3v1H4zM10 8h1v1H10zM12 8h1v1H12zM15 8h1v1H15zM19 8h1v1H19zM21 8h4v1H21zM2 9h3v1H2zM7 9h1v1H7zM14 9h2v1H14zM19 9h2v1H19zM22 9h1v1H22zM0 10h2v1H0zM6 10h5v1H6zM15 10h3v1H15zM19 10h1v1H19zM22 10h1v1H22zM0 11h1v1H0zM5 11h1v1H5zM8 11h2v1H8zM12 11h1v1H12zM14 11h2v1H14zM17 11h1v1H17zM20 11h1v1H20zM22 11h1v1H22zM1 12h1v1H1zM4 12h1v1H4zM6 12h1v1H6zM8 12h1v1H8zM11 12h1v1H11zM16 12h3v1H16zM21 12h2v1H21zM24 12h1v1H24zM0 13h3v1H0zM4 13h1v1H4zM7 13h1v1H7zM9 13h2v1H9zM12 13h2v1H12zM15 13h2v1H15zM20 13h1v1H20zM3 14h1v1H3zM5 14h3v1H5zM10 14h4v1H10zM15 14h2v1H15zM18 14h1v1H18zM20 14h2v1H20zM3 15h1v1H3zM8 15h2v1H8zM11 15h1v1H11zM14 15h4v1H14zM22 15h2v1H22zM0 16h4v1H0zM5 16h2v1H5zM9 16h1v1H9zM12 16h1v1H12zM15 16h6v1H15zM22 16h1v1H22zM24 16h1v1H24zM8 17h2v1H8zM14 17h1v1H14zM16 17h1v1H16zM20 17h2v1H20zM23 17h2v1H23zM0 18h7v1H0zM9 18h1v1H9zM14 18h1v1H14zM16 18h1v1H16zM18 18h1v1H18zM20 18h1v1H20zM22 18h1v1H22zM0 19h1v1H0zM6 19h1v1H6zM8 19h1v1H8zM10 19h1v1H10zM12 19h1v1H12zM14 19h1v1H14zM16 19h1v1H16zM20 19h1v1H20zM22 19h3v1H22zM0 20h1v1H0zM2 20h3v1H2zM6 20h1v1H6zM8 20h2v1H8zM11 20h1v1H11zM13 20h2v1H13zM16 20h5v1H16zM22 20h3v1H22zM0 21h1v1H0zM2 21h3v1H2zM6 21h1v1H6zM9 21h1v1H9zM12 21h1v1H12zM14 21h6v1H14zM21 21h1v1H21zM23 21h2v1H23zM0 22h1v1H0zM2 22h3v1H2zM6 22h1v1H6zM9 22h6v1H9zM16 22h4v1H16zM21 22h3v1H21zM0 23h1v1H0zM6 23h1v1H6zM8 23h1v1H8zM10 23h2v1H10zM13 23h1v1H13zM15 23h1v1H15zM17 23h2v1H17zM21 23h3v1H21zM0 24h7v1H0zM8 24h1v1H8zM10 24h1v1H10zM12 24h2v1H12zM15 24h1v1H15zM17 24h4v1H17zM22 24h3v1H22z"/></svg>
+      </div>
+      <h2 data-t="c1">Optical 4×4 + QR hybrid pairing</h2>
+      <p data-t="p1">An animated colour mosaic hands over the address and a one-time key. Bad light? Switch to a classic QR code: the camera looks for both.</p>
+    </article>
+    <article class="glass">
+      <div class="art files" aria-hidden="true">
+        <ul>
+          <li class="ok" style="--p: 100%"><span>Trip/day-1.mov</span><span>SHA-256 ✓</span></li>
+          <li class="ok" style="--p: 100%"><span>Trip/day-2.mov</span><span>SHA-256 ✓</span></li>
+          <li style="--p: 62%"><span>Trip/drone-4k.mp4</span><span>62%</span></li>
+        </ul>
+      </div>
+      <h2 data-t="c2">Folder streaming with SHA-256 integrity</h2>
+      <p data-t="p2">Whole folders go straight from storage, with no zipping and no temporary copies. Every file is verified before it is saved.</p>
+    </article>
+    <article class="glass">
+      <div class="art direct" aria-hidden="true">
+        <svg viewBox="0 0 270 104" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#3b82f6"><rect x="3" y="8" width="48" height="88" rx="10"/><path d="M22 86h10"/></g>
+          <g stroke="#10b981"><rect x="173" y="22" width="94" height="58" rx="7"/><path d="M160 92h108"/></g>
+          <path d="M112 52h46" stroke="#a1a1aa" stroke-dasharray="1 8"/>
+          <path d="M68 40a20 20 0 0 1 0 24M80 32a34 34 0 0 1 0 40M92 25a48 48 0 0 1 0 54" stroke="#93bbfd"/>
+        </svg>
+      </div>
+      <h2 data-t="c3">Routerless hotspot direct mode</h2>
+      <p data-t="p3">On a train or in the field, one device opens its hotspot and the other joins with the details it just read. No router, no mobile data.</p>
+    </article>
+  </section>
+
+  <section class="glass wait" id="waitlist">
+    <div>
+      <h2 data-t="w1">Be there on launch day</h2>
+      <p data-t="w2">Leave your email and tell us where you would use Prism. It helps decide which platforms come first.</p>
+    </div>
+    <div>
+      <form id="form" action="https://formspree.io/f/mpprkkkq" method="POST">
+        <div>
+          <label class="field" for="email" data-t="email">Email</label>
+          <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        </div>
+        <fieldset>
+          <legend data-t="where">Your devices</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="platforms" value="Android"><span>Android</span></label>
+            <label><input type="checkbox" name="platforms" value="iOS"><span>iOS</span></label>
+            <label><input type="checkbox" name="platforms" value="Windows"><span>Windows</span></label>
+            <label><input type="checkbox" name="platforms" value="Mac"><span>Mac</span></label>
+          </div>
+        </fieldset>
+        <div class="trap" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="send">
+          <button class="btn" type="submit" data-t="join">Join the waitlist</button>
+          <span class="fine"><span data-t="promise">Launch news only.</span> <a href="privacy.html" data-t="policy">Privacy policy</a></span>
+        </div>
+      </form>
+      <p id="say" role="status" tabindex="-1"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Prism (Bypass P2P)</span><a href="privacy.html" data-t="policy">Privacy policy</a></div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (selector) => document.querySelector(selector);
+  const ES = {
+    title: 'Prism: envía archivos sin internet, enlazados por luz',
+    h1: 'Transfiere vídeos 4K y carpetas sin internet a más de 100\u00a0MB/s\u00a0—',
+    light: 'enlazados por luz',
+    lead: 'Apunta con la cámara de un dispositivo a la pantalla del otro y tus archivos empiezan a pasar. Cero cables, cero internet y cifrado de extremo a extremo con ChaCha20-Poly1305.',
+    cta: 'Unirme a la lista de espera',
+    speed: 'La velocidad real depende de tu equipo Wi-Fi.',
+    demo: 'Demo de 15 segundos, muy pronto',
+    c1: 'Enlace híbrido: mosaico óptico 4×4 + QR',
+    p1: 'Un mosaico de color animado entrega la dirección y una clave de un solo uso. ¿Mala luz? Cambia a un QR clásico: la cámara busca los dos.',
+    c2: 'Carpetas en streaming con integridad SHA-256',
+    p2: 'Las carpetas salen directas del almacenamiento, sin comprimir y sin copias temporales. Cada archivo se comprueba antes de guardarlo.',
+    c3: 'Modo hotspot directo, sin router',
+    p3: 'En un tren o en el campo, un dispositivo abre su zona Wi-Fi y el otro se une con los datos que acaba de leer. Sin router y sin gastar datos.',
+    w1: 'Entérate el día del lanzamiento',
+    w2: 'Deja tu correo y dinos dónde usarías Prism. Ayuda a decidir qué plataformas salen primero.',
+    email: 'Correo electrónico',
+    where: 'Tus dispositivos',
+    join: 'Unirme a la lista',
+    promise: 'Solo noticias del lanzamiento.',
+    policy: 'Política de privacidad',
+    pick: 'Elige al menos un dispositivo.',
+    sending: 'Enviando…',
+    done: 'Ya estás en la lista. Te escribiremos cuando se lance Prism.',
+    failed: 'No se ha podido enviar. Comprueba tu conexión e inténtalo de nuevo.',
+    refused: 'No se ha podido apuntar ese correo. Revísalo e inténtalo de nuevo.',
+  };
+  // The English texts are the ones in the page; these are only shown by the script.
+  const EN = {
+    title: document.title,
+    pick: 'Pick at least one device.',
+    sending: 'Sending…',
+    done: 'You’re on the list. We’ll email you when Prism launches.',
+    failed: 'That didn’t go through. Check your connection and try again.',
+    refused: 'We couldn’t add that email. Check it and try again.',
+  };
+  document.querySelectorAll('[data-t]').forEach((node) => { EN[node.dataset.t] ??= node.textContent; });
+
+  // ---- Language: English unless the visitor picks Spanish, or the link ends in ?lang=es ----
+  let texts = EN;
+  let said = ''; // the message on screen, to translate it too
+  function say(key, kind = '') {
+    said = key;
+    $('#say').className = kind;
+    $('#say').textContent = key ? texts[key] : '';
+  }
+  function setLang(lang) {
+    texts = lang === 'es' ? ES : EN;
+    document.documentElement.lang = lang;
+    document.title = texts.title;
+    document.querySelectorAll('[data-t]').forEach((node) => { node.textContent = texts[node.dataset.t]; });
+    document.querySelectorAll('[data-lang]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
+    if (said) $('#say').textContent = texts[said];
+  }
+  document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => {
+    setLang(button.dataset.lang);
+    try { localStorage.setItem('prism-lang', button.dataset.lang); } catch { /* no storage */ }
+  }));
+  let lang = new URLSearchParams(location.search).get('lang');
+  try { lang ||= localStorage.getItem('prism-lang'); } catch { /* no storage */ }
+  if (lang === 'es') setLang('es');
+
+  // ---- Waitlist ----
+  const form = $('#form');
+  const button = form.querySelector('button');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const platforms = data.getAll('platforms');
+    if (!platforms.length) {
+      say('pick', 'bad');
+      form.querySelector('[name="platforms"]').focus();
+      return;
+    }
+    data.set('platforms', platforms.join(', '));
+    data.set('language', document.documentElement.lang);
+    button.disabled = true;
+    say('sending');
+    try {
+      const reply = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (reply.ok) {
+        form.hidden = true;
+        say('done', 'ok');
+        $('#say').focus();
+      } else {
+        say(reply.status === 422 || reply.status === 400 ? 'refused' : 'failed', 'bad');
+      }
+    } catch {
+      say('failed', 'bad');
+    }
+    button.disabled = false;
+  });
+
+  // ---- Demo: the video if there is one, and otherwise the mosaic ----
+  const demo = $('#demo');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (demo.dataset.video) {
+    const video = Object.assign(document.createElement('video'), { src: demo.dataset.video, muted: true, loop: true, playsInline: true, controls: true, autoplay: !calm });
+    video.setAttribute('aria-label', 'Prism demo');
+    demo.replaceChildren(video);
+    return;
+  }
+  // Same geometry as the app: 52 modules with four corner marks and a 4×4 grid. It changes far
+  // more slowly than the real one, which is meant for cameras and could bother people.
+  const g = $('#mosaic').getContext('2d');
+  const colors = ['#f00', '#0f0', '#00f', '#fff'];
+  const unit = 10;
+  const cells = [2, 0, 3, 1, 1, 2, 0, 3, 3, 1, 2, 0, 0, 3, 1, 2];
+  const cell = (i) => {
+    g.fillStyle = colors[cells[i]];
+    g.fillRect((12 + (i % 4) * 7) * unit, (12 + (i >> 2) * 7) * unit, 7 * unit, 7 * unit);
+  };
+  g.fillRect(0, 0, 520, 520);
+  for (const [x, y] of [[3, 3], [42, 3], [3, 42], [42, 42]]) {
+    [[0, 7, '#fff'], [1, 5, '#000'], [2, 3, '#fff']].forEach(([inset, size, color]) => {
+      g.fillStyle = color;
+      g.fillRect((x + inset) * unit, (y + inset) * unit, size * unit, size * unit);
+    });
+  }
+  cells.forEach((_, i) => cell(i));
+  let turn = 0;
+  if (!calm) setInterval(() => {
+    if (document.hidden) return;
+    const i = (turn * 7) % 16; // one cell at a time, all over the grid
+    cells[i] = (cells[i] + 1 + (turn % 3)) % 4;
+    cell(i);
+    turn += 1;
+  }, 380);
+})();
+</script>
+</body>
+</html>
