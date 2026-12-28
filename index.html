@@ -4,8 +4,9 @@
 
   WAITLIST: entries arrive at the Formspree form in the action of the form with id="form".
 
-  DOWNLOADS: the buttons in the element with id="download" open the latest release of the public
-     repository (akram71785376767-dotcom/Web), where the installers are.
+  DOWNLOADS: the buttons in the element with id="download" link straight to the installers of one
+     release of the public repository (akram71785376767-dotcom/Web). They carry the version twice,
+     in the folder and in the file name: update both links after publishing a new one.
 
   DEMO VIDEO, still to be added:
      Put the clip next to this file as docs/demo.mp4 (16:9, H.264) and set data-video="demo.mp4"
@@ -144,11 +145,12 @@ input[type="email"]::placeholder { color: var(--faint); }
 /* Desktop beta: in line with the waitlist above, but quieter */
 .get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px clamp(28px, 5vw, 72px); margin-bottom: clamp(40px, 7vh, 72px); padding-inline: clamp(26px, 4vw, 48px); border-inline: 1px solid transparent; scroll-margin-top: 20px; }
 .get h2 { font: 600 19px/1.3 var(--display); letter-spacing: -.015em; text-wrap: balance; }
-.get h2 + p { margin-top: 9px; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+.get h2 ~ p { margin-top: 9px; color: var(--muted); font-size: 15px; text-wrap: pretty; }
 .get ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; list-style: none; }
 .get .btn { width: 100%; border: 1px solid var(--line-2); background: none; box-shadow: none; }
 .get .btn:hover { background: rgba(255, 255, 255, .07); }
-.get .fine { margin-top: 11px; text-wrap: pretty; }
+.get .needs { margin-top: 11px; color: var(--muted); font-size: 14px; }
+.get .fine { margin-top: 3px; text-wrap: pretty; }
 
 footer { border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 22px max(22px, env(safe-area-inset-bottom)); color: var(--faint); font-size: 14px; }
@@ -269,15 +271,18 @@ footer a:hover { color: var(--text); }
   <section class="get" id="download">
     <div>
       <h2 data-t="g1">Download Beta for Desktop</h2>
-      <p data-t="g2">The beta isn’t signed yet, so Windows and macOS will warn you the first time you open it.</p>
+      <p data-t="g2">For now Prism sends files between computers: install it on both, and make sure the one that receives has a camera. There is no phone app yet.</p>
+      <p data-t="g5">The beta isn’t signed yet, so Windows and macOS will warn you the first time you open it.</p>
     </div>
     <ul>
       <li>
-        <a class="btn" href="https://github.com/akram71785376767-dotcom/Web/releases/latest" rel="noopener">Windows (.exe)</a>
+        <a class="btn" href="https://github.com/akram71785376767-dotcom/Web/releases/download/v0.1.0/Prism_0.1.0_x64-setup.exe">Windows (.exe)</a>
+        <p class="needs" data-t="n1">Windows 10 or 11, 64-bit</p>
         <p class="fine" data-t="g3">If SmartScreen appears, click “More info” and then “Run anyway”.</p>
       </li>
       <li>
-        <a class="btn" href="https://github.com/akram71785376767-dotcom/Web/releases/latest" rel="noopener">macOS (.dmg)</a>
+        <a class="btn" href="https://github.com/akram71785376767-dotcom/Web/releases/download/v0.1.0/Prism_0.1.0_universal.dmg">macOS (.dmg)</a>
+        <p class="needs" data-t="n2">macOS 13 or later, Intel or Apple silicon</p>
         <p class="fine" data-t="g4">Open it once, close the warning, then click “Open Anyway” in System Settings&nbsp;&gt; Privacy &amp; Security.</p>
       </li>
     </ul>
@@ -314,7 +319,10 @@ footer a:hover { color: var(--text); }
     promise: 'Solo noticias del lanzamiento.',
     policy: 'Política de privacidad',
     g1: 'Descarga la beta para ordenador',
-    g2: 'La beta aún no está firmada: Windows y macOS te avisarán la primera vez que la abras.',
+    g2: 'Por ahora Prism envía archivos entre ordenadores: instálalo en los dos y comprueba que el que recibe tiene cámara. Aún no hay aplicación para el móvil.',
+    g5: 'La beta aún no está firmada: Windows y macOS te avisarán la primera vez que la abras.',
+    n1: 'Windows 10 u 11 de 64 bits',
+    n2: 'macOS 13 o posterior, con Intel o Apple',
     g3: 'Si aparece SmartScreen, pulsa «Más información» y después «Ejecutar de todas formas».',
     g4: 'Ábrela una vez, cierra el aviso y pulsa «Abrir igualmente» en Ajustes del Sistema\u00a0> Privacidad y seguridad.',
     pick: 'Elige al menos un dispositivo.',
@@ -334,7 +342,8 @@ footer a:hover { color: var(--text); }
   };
   document.querySelectorAll('[data-t]').forEach((node) => { EN[node.dataset.t] ??= node.textContent; });
 
-  // ---- Language: English unless the visitor picks Spanish, or the link ends in ?lang=es ----
+  // ---- Language: the one in the link (?lang=es) or picked before; otherwise the browser's, if it is
+  // Spanish, and English for everyone else ----
   let texts = EN;
   let said = ''; // the message on screen, to translate it too
   function say(key, kind = '') {
@@ -356,7 +365,7 @@ footer a:hover { color: var(--text); }
   }));
   let lang = new URLSearchParams(location.search).get('lang');
   try { lang ||= localStorage.getItem('prism-lang'); } catch { /* no storage */ }
-  if (lang === 'es') setLang('es');
+  if (/^es(-|$)/i.test(lang || navigator.language)) setLang('es');
 
   // ---- Waitlist ----
   const form = $('#form');

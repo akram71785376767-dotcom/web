@@ -55,7 +55,7 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
     <li><strong>Files.</strong> They travel over your local network or hotspot, encrypted with ChaCha20-Poly1305, and are saved only on the receiving device. We never receive them, their names or their sizes.</li>
     <li><strong>Camera.</strong> It is used only to read the mosaic or QR code on the other screen. Images are analysed on the device and are neither saved nor sent. Reading a QR code may use the reader built into your system.</li>
     <li><strong>Pairing code.</strong> The mosaic and the QR code contain the sender’s local address, a one-time key and, if you use a hotspot, its name and password. Anyone who records them while they are on screen can download the files, so show them only to the intended device.</li>
-    <li><strong>Kept on your device.</strong> The mosaic speed and the last hotspot name and password you typed, so you don’t have to type them again. If you have system backups turned on, your system may include them. To delete them:
+    <li><strong>Kept on your device.</strong> The mosaic speed, the language if you change it, and the last hotspot name and password you typed, so you don’t have to set them again. If you have system backups turned on, your system may include them. To delete them:
       <ul>
         <li><strong>Windows:</strong> tick “Delete the application data” when you uninstall the app. If you don’t, they stay in <code>%LOCALAPPDATA%\com.prismp2p.client</code> until you delete that folder.</li>
         <li><strong>Mac:</strong> moving the app to the Trash does not delete them. In Finder, choose Go&nbsp;&gt; Go to Folder, type <code>~/Library/WebKit</code>, move <code>com.prismp2p.client</code> to the Trash too and empty it.</li>
@@ -68,6 +68,7 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
   <ul>
     <li><strong>Camera:</strong> to read the mosaic or QR code.</li>
     <li><strong>Network and Wi-Fi:</strong> to find your local address, join the sender’s hotspot and transfer files between the two devices.</li>
+    <li><strong>Notifications and running in the background:</strong> to show the progress of a transfer and keep it going while you use another app or the screen is off. The notification doesn’t name your files.</li>
     <li><strong>Storage (Android 10 and earlier):</strong> to save received files in Downloads.</li>
   </ul>
 
@@ -87,7 +88,7 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
 
   <h2>Changes and contact</h2>
   <p>If this policy changes, we will update this page and its date.</p>
-  <p class="contact" data-email="akram71785376767@gmail.com">A contact address will be published here before the app is released.</p>
+  <p>Contact: <a href="mailto:akram71785376767@gmail.com">akram71785376767@gmail.com</a></p>
 </article>
 
 <article lang="es" hidden>
@@ -100,7 +101,7 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
     <li><strong>Archivos.</strong> Viajan por tu red local o zona Wi-Fi, cifrados con ChaCha20-Poly1305, y solo se guardan en el dispositivo que los recibe. Nunca recibimos los archivos, ni sus nombres, ni sus tamaños.</li>
     <li><strong>Cámara.</strong> Solo se usa para leer el mosaico o el código QR de la otra pantalla. Las imágenes se analizan en el dispositivo y ni se guardan ni se envían. Para leer un QR se puede usar el lector que trae tu sistema.</li>
     <li><strong>Código de enlace.</strong> El mosaico y el QR contienen la dirección local del emisor, una clave de un solo uso y, si usas una zona Wi-Fi, su nombre y contraseña. Quien los grabe mientras están en pantalla puede descargar los archivos: enséñalos solo al dispositivo que deba recibirlos.</li>
-    <li><strong>Lo que queda en tu dispositivo.</strong> La velocidad del mosaico y el último nombre y contraseña de zona Wi-Fi que escribiste, para no repetirlos. Si tienes activadas las copias de seguridad del sistema, este puede incluirlos. Para borrarlos:
+    <li><strong>Lo que queda en tu dispositivo.</strong> La velocidad del mosaico, el idioma si lo cambias y el último nombre y contraseña de zona Wi-Fi que escribiste, para no repetirlos. Si tienes activadas las copias de seguridad del sistema, este puede incluirlos. Para borrarlos:
       <ul>
         <li><strong>Windows:</strong> al desinstalar la aplicación, marca la casilla «Delete the application data» (el desinstalador está en inglés). Si no la marcas, se quedan en <code>%LOCALAPPDATA%\com.prismp2p.client</code> hasta que borres esa carpeta.</li>
         <li><strong>Mac:</strong> tirar la aplicación a la papelera no los borra. En el Finder, elige Ir&nbsp;&gt; Ir a la carpeta, escribe <code>~/Library/WebKit</code>, tira también <code>com.prismp2p.client</code> a la papelera y vacíala.</li>
@@ -113,6 +114,7 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
   <ul>
     <li><strong>Cámara:</strong> para leer el mosaico o el código QR.</li>
     <li><strong>Red y Wi-Fi:</strong> para conocer tu dirección local, unirse a la zona Wi-Fi del emisor y pasar los archivos entre los dos dispositivos.</li>
+    <li><strong>Notificaciones y funcionamiento en segundo plano:</strong> para mostrar el progreso de una transferencia y que siga mientras usas otra aplicación o con la pantalla apagada. La notificación no dice el nombre de tus archivos.</li>
     <li><strong>Almacenamiento (Android 10 y anteriores):</strong> para guardar lo recibido en Descargas.</li>
   </ul>
 
@@ -132,7 +134,7 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
 
   <h2>Cambios y contacto</h2>
   <p>Si esta política cambia, actualizaremos esta página y su fecha.</p>
-  <p class="contact" data-email="akram71785376767@gmail.com">Publicaremos aquí una dirección de contacto antes de lanzar la aplicación.</p>
+  <p>Contacto: <a href="mailto:akram71785376767@gmail.com">akram71785376767@gmail.com</a></p>
 </article>
 
 <script>
@@ -149,15 +151,10 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
     setLang(button.dataset.lang);
     try { localStorage.setItem('prism-lang', button.dataset.lang); } catch { /* no storage */ }
   }));
+  // The language in the link (?lang=es) or picked before; otherwise the browser's, if it is Spanish.
   let lang = new URLSearchParams(location.search).get('lang');
   try { lang ||= localStorage.getItem('prism-lang'); } catch { /* no storage */ }
-  if (lang === 'es') setLang('es');
-  document.querySelectorAll('.contact').forEach((line) => {
-    const { email } = line.dataset;
-    if (!email) return;
-    const link = Object.assign(document.createElement('a'), { href: `mailto:${email}`, textContent: email });
-    line.replaceChildren(line.closest('article').lang === 'es' ? 'Contacto: ' : 'Contact: ', link);
-  });
+  if (/^es(-|$)/i.test(lang || navigator.language)) setLang('es');
 })();
 </script>
 </body>
