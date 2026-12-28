@@ -4,6 +4,9 @@
 
   WAITLIST: entries arrive at the Formspree form in the action of the form with id="form".
 
+  DOWNLOADS: the buttons in the element with id="download" open the latest release of the public
+     repository (akram71785376767-dotcom/Web), where the installers are.
+
   DEMO VIDEO, still to be added:
      Put the clip next to this file as docs/demo.mp4 (16:9, H.264) and set data-video="demo.mp4"
      on the element with id="demo".
@@ -138,13 +141,22 @@ input[type="email"]::placeholder { color: var(--faint); }
 #say.bad { color: var(--red); }
 #say.ok { color: var(--green-soft); font: 600 21px/1.35 var(--display); }
 
+/* Desktop beta: in line with the waitlist above, but quieter */
+.get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px clamp(28px, 5vw, 72px); margin-bottom: clamp(40px, 7vh, 72px); padding-inline: clamp(26px, 4vw, 48px); border-inline: 1px solid transparent; scroll-margin-top: 20px; }
+.get h2 { font: 600 19px/1.3 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+.get h2 + p { margin-top: 9px; color: var(--muted); font-size: 15px; text-wrap: pretty; }
+.get ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; list-style: none; }
+.get .btn { width: 100%; border: 1px solid var(--line-2); background: none; box-shadow: none; }
+.get .btn:hover { background: rgba(255, 255, 255, .07); }
+.get .fine { margin-top: 11px; text-wrap: pretty; }
+
 footer { border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 22px max(22px, env(safe-area-inset-bottom)); color: var(--faint); font-size: 14px; }
 footer a { padding-block: 4px; text-underline-offset: 3px; }
 footer a:hover { color: var(--text); }
 
 @media (max-width: 900px) {
-  .hero, .wait { grid-template-columns: minmax(0, 1fr); }
+  .hero, .wait, .get { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-top: 20px; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
@@ -153,6 +165,7 @@ footer a:hover { color: var(--text); }
   .lead { font-size: 17px; }
   .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .go .btn, .send .btn { width: 100%; }
+  .get ul { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
@@ -252,6 +265,23 @@ footer a:hover { color: var(--text); }
       <p id="say" role="status" tabindex="-1"></p>
     </div>
   </section>
+
+  <section class="get" id="download">
+    <div>
+      <h2 data-t="g1">Download Beta for Desktop</h2>
+      <p data-t="g2">The beta isn’t signed yet, so Windows and macOS will warn you the first time you open it.</p>
+    </div>
+    <ul>
+      <li>
+        <a class="btn" href="https://github.com/akram71785376767-dotcom/Web/releases/latest" rel="noopener">Windows (.exe)</a>
+        <p class="fine" data-t="g3">If SmartScreen appears, click “More info” and then “Run anyway”.</p>
+      </li>
+      <li>
+        <a class="btn" href="https://github.com/akram71785376767-dotcom/Web/releases/latest" rel="noopener">macOS (.dmg)</a>
+        <p class="fine" data-t="g4">Open it once, close the warning, then click “Open Anyway” in System Settings&nbsp;&gt; Privacy &amp; Security.</p>
+      </li>
+    </ul>
+  </section>
 </main>
 
 <footer>
@@ -283,6 +313,10 @@ footer a:hover { color: var(--text); }
     join: 'Unirme a la lista',
     promise: 'Solo noticias del lanzamiento.',
     policy: 'Política de privacidad',
+    g1: 'Descarga la beta para ordenador',
+    g2: 'La beta aún no está firmada: Windows y macOS te avisarán la primera vez que la abras.',
+    g3: 'Si aparece SmartScreen, pulsa «Más información» y después «Ejecutar de todas formas».',
+    g4: 'Ábrela una vez, cierra el aviso y pulsa «Abrir igualmente» en Ajustes del Sistema\u00a0> Privacidad y seguridad.',
     pick: 'Elige al menos un dispositivo.',
     sending: 'Enviando…',
     done: 'Ya estás en la lista. Te escribiremos cuando se lance Prism.',
