@@ -27,6 +27,8 @@ p, ul { margin: 0 0 14px; }
 ul { padding-left: 20px; }
 li { margin-bottom: 7px; }
 li::marker { color: var(--green); }
+li ul { margin: 7px 0 0; }
+code { color: var(--text); font: .88em "Cascadia Mono", "SF Mono", ui-monospace, "Roboto Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 strong { color: var(--text); font-weight: 600; }
 .date { color: var(--faint); font-size: 14.5px; }
 .sum { margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 20px; background: rgba(24, 24, 27, .75); color: var(--text); }
@@ -45,7 +47,7 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
 
 <article lang="en">
   <h1>Privacy policy</h1>
-  <p class="date">Prism (Bypass P2P) · Last updated 27 December 2026</p>
+  <p class="date">Prism (Bypass P2P) · Last updated 28 December 2026</p>
   <p class="sum">Your files go directly from one of your devices to the other. The app has no accounts, ads or analytics, and we run no server that could see what you send.</p>
 
   <h2>The app</h2>
@@ -53,7 +55,13 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
     <li><strong>Files.</strong> They travel over your local network or hotspot, encrypted with ChaCha20-Poly1305, and are saved only on the receiving device. We never receive them, their names or their sizes.</li>
     <li><strong>Camera.</strong> It is used only to read the mosaic or QR code on the other screen. Images are analysed on the device and are neither saved nor sent. Reading a QR code may use the reader built into your system.</li>
     <li><strong>Pairing code.</strong> The mosaic and the QR code contain the sender’s local address, a one-time key and, if you use a hotspot, its name and password. Anyone who records them while they are on screen can download the files, so show them only to the intended device.</li>
-    <li><strong>Kept on your device.</strong> The mosaic speed and the last hotspot name and password you typed, so you don’t have to type them again. Clearing the app’s data or uninstalling it removes them. If you have system backups turned on, your system may include them.</li>
+    <li><strong>Kept on your device.</strong> The mosaic speed and the last hotspot name and password you typed, so you don’t have to type them again. If you have system backups turned on, your system may include them. To delete them:
+      <ul>
+        <li><strong>Windows:</strong> tick “Delete the application data” when you uninstall the app. If you don’t, they stay in <code>%LOCALAPPDATA%\com.bypassp2p.app</code> until you delete that folder.</li>
+        <li><strong>Mac:</strong> moving the app to the Trash does not delete them. In Finder, choose Go&nbsp;&gt; Go to Folder, type <code>~/Library/WebKit</code>, move <code>com.bypassp2p.app</code> to the Trash too and empty it.</li>
+        <li><strong>Android:</strong> clear the app’s data or uninstall it.</li>
+      </ul>
+    </li>
   </ul>
 
   <h2>Android permissions</h2>
@@ -84,7 +92,7 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
 
 <article lang="es" hidden>
   <h1>Política de privacidad</h1>
-  <p class="date">Prism (Bypass P2P) · Actualizada el 27 de diciembre de 2026</p>
+  <p class="date">Prism (Bypass P2P) · Actualizada el 28 de diciembre de 2026</p>
   <p class="sum">Tus archivos van directamente de uno de tus dispositivos al otro. La aplicación no tiene cuentas, anuncios ni analítica, y no tenemos ningún servidor que pueda ver lo que envías.</p>
 
   <h2>La aplicación</h2>
@@ -92,7 +100,13 @@ a { color: var(--blue-soft); text-underline-offset: 3px; }
     <li><strong>Archivos.</strong> Viajan por tu red local o zona Wi-Fi, cifrados con ChaCha20-Poly1305, y solo se guardan en el dispositivo que los recibe. Nunca recibimos los archivos, ni sus nombres, ni sus tamaños.</li>
     <li><strong>Cámara.</strong> Solo se usa para leer el mosaico o el código QR de la otra pantalla. Las imágenes se analizan en el dispositivo y ni se guardan ni se envían. Para leer un QR se puede usar el lector que trae tu sistema.</li>
     <li><strong>Código de enlace.</strong> El mosaico y el QR contienen la dirección local del emisor, una clave de un solo uso y, si usas una zona Wi-Fi, su nombre y contraseña. Quien los grabe mientras están en pantalla puede descargar los archivos: enséñalos solo al dispositivo que deba recibirlos.</li>
-    <li><strong>Lo que queda en tu dispositivo.</strong> La velocidad del mosaico y el último nombre y contraseña de zona Wi-Fi que escribiste, para no repetirlos. Se eliminan al borrar los datos de la aplicación o desinstalarla. Si tienes activadas las copias de seguridad del sistema, este puede incluirlos.</li>
+    <li><strong>Lo que queda en tu dispositivo.</strong> La velocidad del mosaico y el último nombre y contraseña de zona Wi-Fi que escribiste, para no repetirlos. Si tienes activadas las copias de seguridad del sistema, este puede incluirlos. Para borrarlos:
+      <ul>
+        <li><strong>Windows:</strong> al desinstalar la aplicación, marca la casilla «Delete the application data» (el desinstalador está en inglés). Si no la marcas, se quedan en <code>%LOCALAPPDATA%\com.bypassp2p.app</code> hasta que borres esa carpeta.</li>
+        <li><strong>Mac:</strong> tirar la aplicación a la papelera no los borra. En el Finder, elige Ir&nbsp;&gt; Ir a la carpeta, escribe <code>~/Library/WebKit</code>, tira también <code>com.bypassp2p.app</code> a la papelera y vacíala.</li>
+        <li><strong>Android:</strong> borra los datos de la aplicación o desinstálala.</li>
+      </ul>
+    </li>
   </ul>
 
   <h2>Permisos en Android</h2>
